@@ -11,7 +11,7 @@ repositories {
 
 tasks.withType<JavaCompile>().configureEach { options.release = 17 }
 
-val springBootVersion = providers.gradleProperty("springBootVersion").getOrElse("3.5.16")
+val springBootVersion = providers.gradleProperty("springBootVersion").getOrElse("4.1.4")
 
 // x-release-please-start-version: the release PR sets the SDK version here
 // docuconf: start dependencies
