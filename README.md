@@ -613,7 +613,7 @@ Spring layers config files, so the platform can supply settings in one more `app
 (SPEC section 4.7), instead of one environment variable each. Declare it on a `@Docuconf` class with
 `@ConfigOverlay(value = "/etc/orders/overlay/orders.yaml", reload = Reload.WATCH)`. The platform writes each value
 at its variable's `configKey` (`orders.request-timeout`), in native YAML types, with durations in ISO 8601. An
-`EnvironmentPostProcessor` loads the file with Spring Boot's own YAML loader right after config data, as a
+application listener loads the file with Spring Boot's own YAML loader right after config data, as a
 property source just below `systemEnvironment`, so the order is `application.yml` < `application-{profile}.yml` <
 overlay < environment variables < system properties < command line.
 

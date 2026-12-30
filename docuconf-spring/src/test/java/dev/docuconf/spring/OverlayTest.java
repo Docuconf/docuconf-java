@@ -156,10 +156,10 @@ class OverlayTest {
     void anOverlayInTheAppsOwnDirectoryIsRefused() {
         OverlaySpec o = new OverlaySpec("platform", "/app/overlay.yaml");
         IllegalStateException e = assertThrows(IllegalStateException.class, () ->
-                DocuconfOverlayEnvironmentPostProcessor.refuseAppDirectory(o, Path.of("/app/overlay.yaml"),
+                DocuconfOverlayListener.refuseAppDirectory(o, Path.of("/app/overlay.yaml"),
                         List.of(Path.of("/app"))));
         assertTrue(e.getMessage().contains("mounting it would hide the app's files"), e.getMessage());
-        DocuconfOverlayEnvironmentPostProcessor.refuseAppDirectory(o, Path.of("/app/config/overlay.yaml"),
+        DocuconfOverlayListener.refuseAppDirectory(o, Path.of("/app/config/overlay.yaml"),
                 List.of(Path.of("/app")));
     }
 

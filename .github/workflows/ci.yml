@@ -30,6 +30,8 @@ jobs:
             spring-boot: "3.5.16"
           - java: "21"
             spring-boot: "4.1.4"
+          - java: "21"
+            spring-boot: "4.2.1"
     name: Java ${{ matrix.java }}, Spring Boot ${{ matrix.spring-boot }}
     env:
       MAVEN_ARGS: -B -ntp
