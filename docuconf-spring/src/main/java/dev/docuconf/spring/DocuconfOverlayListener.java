@@ -11,9 +11,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.springframework.boot.SpringApplication;
-import org.springframework.boot.context.config.ConfigDataEnvironmentPostProcessor;
-import org.springframework.boot.env.EnvironmentPostProcessor;
+import org.springframework.boot.context.event.ApplicationEnvironmentPreparedEvent;
 import org.springframework.boot.system.ApplicationHome;
+import org.springframework.context.ApplicationListener;
 import org.springframework.core.Ordered;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.MutablePropertySources;
@@ -32,14 +32,21 @@ import org.springframework.core.env.StandardEnvironment;
  * the path, as it does for file inputs.
  *
  * <p>The overlay is not Spring config data: it cannot activate profiles or import further files.
+ *
+ * <p>This listens for the event rather than being an {@code EnvironmentPostProcessor}: Spring Boot 4 moved that
+ * interface to another package and 4.2 removed the old one, so no single class can implement it on every
+ * supported version, and Spring Boot ignores a {@code spring.factories} entry under a name it no longer reads.
  */
-public class DocuconfOverlayEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
+public class DocuconfOverlayListener implements ApplicationListener<ApplicationEnvironmentPreparedEvent>, Ordered {
 
-    /** Runs just after {@link ConfigDataEnvironmentPostProcessor}. */
-    public static final int ORDER = ConfigDataEnvironmentPostProcessor.ORDER + 1;
+    /**
+     * Just after Spring Boot's listener that runs the environment post-processors, config data among them
+     * ({@code HIGHEST_PRECEDENCE + 10}), and before the one that sets up logging ({@code + 20}).
+     */
+    public static final int ORDER = Ordered.HIGHEST_PRECEDENCE + 11;
 
-    /** Creates the post-processor. */
-    public DocuconfOverlayEnvironmentPostProcessor() {
+    /** Creates the listener. */
+    public DocuconfOverlayListener() {
     }
 
     @Override
@@ -48,12 +55,14 @@ public class DocuconfOverlayEnvironmentPostProcessor implements EnvironmentPostP
     }
 
     @Override
-    public void postProcessEnvironment(ConfigurableEnvironment environment, SpringApplication application) {
+    public void onApplicationEvent(ApplicationEnvironmentPreparedEvent event) {
+        ConfigurableEnvironment environment = event.getEnvironment();
+        SpringApplication application = event.getSpringApplication();
         ClassLoader classLoader = application.getClassLoader();
         List<ContractBundle> bundles;
         try {
             bundles = DocuconfChecker.load(classLoader != null ? classLoader
-                    : DocuconfOverlayEnvironmentPostProcessor.class.getClassLoader());
+                    : DocuconfOverlayListener.class.getClassLoader());
         } catch (IOException e) {
             throw new UncheckedIOException("docuconf: cannot read META-INF/docuconf/contract.json", e);
         }
