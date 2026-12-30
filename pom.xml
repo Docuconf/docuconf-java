@@ -53,9 +53,9 @@
     <spring-boot.version>3.5.16</spring-boot.version>
     <snakeyaml.version>2.4</snakeyaml.version>
     <junit.version>5.12.2</junit.version>
-    <bouncycastle.version>1.81</bouncycastle.version>
+    <bouncycastle.version>1.87</bouncycastle.version>
     <!-- Jackson 3, for Spring Boot 4 apps; Spring Boot 4's own version wins when it is the one in use. -->
-    <jackson3.version>3.1.5</jackson3.version>
+    <jackson3.version>3.1.10</jackson3.version>
   </properties>
 
   <dependencyManagement>
@@ -103,7 +103,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-compiler-plugin</artifactId>
-          <version>3.14.0</version>
+          <version>3.16.0</version>
           <configuration>
             <parameters>true</parameters>
             <compilerArgs>
@@ -114,22 +114,22 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>3.5.3</version>
+          <version>3.7.0</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-jar-plugin</artifactId>
-          <version>3.4.2</version>
+          <version>3.5.1</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-source-plugin</artifactId>
-          <version>3.3.1</version>
+          <version>3.5.0</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-javadoc-plugin</artifactId>
-          <version>3.11.2</version>
+          <version>3.12.0</version>
           <configuration>
             <doclint>all,-missing</doclint>
             <quiet>true</quiet>
@@ -138,12 +138,12 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-gpg-plugin</artifactId>
-          <version>3.2.7</version>
+          <version>3.2.8</version>
         </plugin>
         <plugin>
           <groupId>org.sonatype.central</groupId>
           <artifactId>central-publishing-maven-plugin</artifactId>
-          <version>0.8.0</version>
+          <version>0.12.0</version>
         </plugin>
       </plugins>
     </pluginManagement>
